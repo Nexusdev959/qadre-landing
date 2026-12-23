@@ -242,6 +242,21 @@
           </ul>
           <div class="purpose-badge violet">Modo: Servicios con citas</div>
         </div>
+
+        <div class="purpose-card glass-panel reveal" style="--i: 2">
+          <div class="icon-tile cyan"><svg class="ico"><use href="#i-zap" /></svg></div>
+          <h3>Para negocios que hacen ambas cosas</h3>
+          <p>
+            Para la barbería que vende ceras, el spa con productos de cuidado o el taller que vende repuestos. Atiende con cita y vende en el mismo lugar.
+          </p>
+          <ul class="checklist">
+            <li><svg class="ico ico-check"><use href="#i-check" /></svg> Agenda, Ventas e Inventario en un solo menú.</li>
+            <li><svg class="ico ico-check"><use href="#i-check" /></svg> Productos y servicios juntos en tu inventario.</li>
+            <li><svg class="ico ico-check"><use href="#i-check" /></svg> Un solo catálogo para pedir productos y reservar citas, desde Pro.</li>
+            <li><svg class="ico ico-check"><use href="#i-check" /></svg> Cambia de modo cuando quieras, desde Ajustes.</li>
+          </ul>
+          <div class="purpose-badge cyan">Modo: Ambos</div>
+        </div>
       </div>
 
       <div class="comparison-strip glass-panel reveal">
@@ -686,6 +701,7 @@
               <select id="type" name="type" [(ngModel)]="contactData.type">
                 <option value="productos">Tienda de productos (POS, inventario, catálogo)</option>
                 <option value="servicios">Servicios con citas (barbería, estética, consultorio)</option>
+                <option value="mixto">Ambos: vendo productos y atiendo con citas</option>
               </select>
             </div>
             <div class="form-group">
@@ -703,7 +719,7 @@
             </div>
             <div class="form-group">
               <label for="message">¿Qué te gustaría mejorar en tu negocio?</label>
-              <textarea id="message" name="message" rows="3" [(ngModel)]="contactData.message" placeholder="Ej. Quiero controlar mis fiados y tener un catálogo web..."></textarea>
+              <textarea id="message" name="message" rows="3" maxlength="900" [(ngModel)]="contactData.message" placeholder="Ej. Quiero controlar mis fiados y tener un catálogo web..."></textarea>
             </div>
             <div class="form-checkbox-group">
               <label class="form-checkbox" for="terms">
