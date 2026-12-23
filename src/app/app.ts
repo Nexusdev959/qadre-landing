@@ -341,9 +341,46 @@ export class App {
       steps: [
         'Entra a Inventario y toca "Nuevo". Si también ofreces servicios, el formulario te deja elegir entre producto y servicio.',
         'Escribe el nombre, el precio de venta y el costo unitario: con el costo, Qadre calcula tu ganancia.',
-        'Indica las existencias y el stock mínimo. Cuando un producto baje de ese número, lo verás en "Stock bajo".',
+        'Elige la categoría o crea una con "Nueva categoría". Si quieres más orden, agrégale subcategorías.',
+        'Indica las existencias y el stock mínimo. Cuando un producto llegue a ese número, Qadre te avisa que toca reabastecer.',
         'Agrega una foto para reconocerlo rápido al vender y para mostrarlo en tu catálogo.',
-        'Guarda. El producto ya aparece en Ventas, listo para vender. Desde el mismo inventario puedes ponerlo en promoción.',
+        'Guarda. El producto ya aparece en Ventas, listo para vender. En el menú de acciones de cada producto puedes ponerlo en promoción, desactivarlo o editarlo.',
+      ],
+    },
+    {
+      id: 'reabastecer',
+      title: 'Reabastecer mercancía',
+      plan: 'Todos los planes · Gerente y Supervisor',
+      steps: [
+        'Entra a Inventario › Reabastecer. Primero verás los productos por reabastecer; también puedes ver solo los agotados o todos.',
+        'Escribe en cada producto cuánto llegó, o toca "Usar sugeridos" para llenar las cantidades recomendadas. Qadre te muestra en cuánto quedará cada uno.',
+        'Toca "Revisar". Si quieres, agrega el proveedor, el número de factura y el costo de cada producto. Si cambias un costo, será el nuevo costo del producto.',
+        'Toca "Registrar" y las existencias se suman solas.',
+        'En "Entradas recientes" queda quién reabasteció, qué, cuándo y cuántas existencias había antes y después.',
+      ],
+    },
+    {
+      id: 'categorias',
+      title: 'Categorías y subcategorías',
+      plan: 'Todos los planes',
+      steps: [
+        'En Inventario toca el botón "Categorías y subcategorías", junto al buscador.',
+        'Escribe el nombre de la categoría, por ejemplo Bebidas, y agrégala.',
+        'Crea las subcategorías, por ejemplo Sin azúcar, y elige en qué categorías aparece cada una. Si no eliges ninguna, estará disponible en todas.',
+        'Al crear o editar un producto, escoge su categoría y sus subcategorías.',
+        'Usa los filtros "Categoría" y "Subcategoría" del inventario para encontrar productos rápido.',
+      ],
+    },
+    {
+      id: 'configuracion',
+      title: 'Configurar tu negocio',
+      plan: 'Todos los planes',
+      steps: [
+        'Entra a Ajustes › Negocio, sube tu logo, escribe el nombre y elige tu color de marca: se usan en tus tickets y tu catálogo.',
+        'En "¿Qué vendes?" elige Productos, Servicios con cita o Ambos. Eso define los módulos que ves en el menú.',
+        'En Ajustes › Contacto y pagos (en el celular, "Pagos") agrega tu WhatsApp, dirección, redes y cómo te pagan: cuenta, llave Bre-B, link de pago o el QR de tu banco.',
+        'En Ajustes › Ticket elige el diseño y el mensaje de despedida, y mira cómo queda con una venta de ejemplo.',
+        'Cuando cambias algo aparece la barra "Cambios sin guardar": toca "Guardar" para aplicarlo o "Descartar" para dejarlo como estaba.',
       ],
     },
     {
@@ -363,7 +400,7 @@ export class App {
       title: 'Catálogo digital',
       plan: 'Desde el plan Pro',
       steps: [
-        'Entra a Ajustes › Pagos y agrega tu WhatsApp y tus medios de pago.',
+        'Entra a Ajustes › Contacto y pagos (en el celular, "Pagos") y agrega tu WhatsApp y tus medios de pago.',
         'En Ajustes › Catálogo abre "Publicar y compartir", activa "Publicar catálogo" y, si quieres que te encuentren en buscadores, "Aparecer en Google".',
         'Personalízalo en "Estilo y colores", "Portada" y "Textos", y ordena novedades, promociones, productos y servicios en "Orden de secciones". Toca "Guardar".',
         'Ve a Marketing › Catálogo para copiar tu enlace, enviarlo por WhatsApp o descargar el código QR.',
