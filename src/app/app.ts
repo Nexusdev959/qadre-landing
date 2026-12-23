@@ -384,6 +384,19 @@ export class App {
       ],
     },
     {
+      id: 'ambos',
+      title: 'Productos y citas a la vez',
+      plan: 'Todos los planes · catálogo y reservas desde Pro',
+      steps: [
+        'Al crear tu cuenta elige "Ambos". Si ya la tienes, entra a Ajustes › Negocio, busca "¿Qué vendes?", elige "Ambos" y toca "Guardar".',
+        'Tu menú queda con Agenda, Ventas e Inventario.',
+        'En Inventario toca "Nuevo" y elige si agregas un producto, con sus existencias, o un servicio, con su duración.',
+        'En Ajustes › Negocio, en "Agenda y reservas", define quién atiende y tu horario.',
+        'Agenda y cobra tus citas en Agenda, y vende tus productos en Ventas.',
+        'Si publicas tu catálogo, tus clientes ven productos y servicios en el mismo enlace.',
+      ],
+    },
+    {
       id: 'fiados',
       title: 'Fiados y abonos',
       plan: 'Desde el plan Pro',
@@ -563,6 +576,8 @@ export class App {
       return;
     }
     this.contactStatus.set('sending');
+    // La API de contacto aún no acepta 'mixto': va como productos y se aclara en el mensaje
+    const both = d.type === 'mixto';
     try {
       const res = await fetch(`${API_URL}/public/contact`, {
         method: 'POST',
@@ -570,10 +585,10 @@ export class App {
         body: JSON.stringify({
           name: d.name.trim(),
           business: d.business.trim() || undefined,
-          type: d.type,
+          type: both ? 'productos' : d.type,
           phone: d.phone.trim(),
           email: d.email.trim() || undefined,
-          message: d.message.trim() || undefined,
+          message: [both ? 'Vende productos y atiende con citas (Ambos).' : '', d.message.trim()].filter(Boolean).join('\n') || undefined,
           website: d.website || undefined,
         }),
       });

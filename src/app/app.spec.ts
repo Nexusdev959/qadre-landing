@@ -45,6 +45,18 @@ describe('App', () => {
     expect(new Set(hrefs)).toEqual(new Set(['https://app.qadre.net/registro']));
   });
 
+  it('sends a mixed business as a type the contact API accepts, and says so in the message', async () => {
+    const app = TestBed.createComponent(App).componentInstance;
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal('fetch', fetchMock);
+    Object.assign(app.contactData, { name: 'Ana', phone: '3001234567', type: 'mixto', message: 'Tengo una barbería', terms: true });
+    await app.sendContact();
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(body.type).toBe('productos');
+    expect(body.message).toBe('Vende productos y atiende con citas (Ambos).\nTengo una barbería');
+    vi.unstubAllGlobals();
+  });
+
   it('sends the contact request to the API and reports the result', async () => {
     const app = TestBed.createComponent(App).componentInstance;
     const fetchMock = vi.fn().mockResolvedValue({ ok: true });
