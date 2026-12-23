@@ -1,4 +1,4 @@
-/* QADRE STORE · builds on app.css (tokens, navbar, buttons, glass panels) */
+/* Qadre store · builds on app.css (tokens, navbar, buttons, glass panels) */
 
 .store-chip {
   font-size: 0.72rem;
@@ -93,7 +93,7 @@
 .chip.active {
   background: var(--brand);
   border-color: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
 }
 
 .store-h2 {

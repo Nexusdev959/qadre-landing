@@ -1,70 +1,78 @@
 /* ==========================================================================
-   QADRE LANDING · DESIGN TOKENS (light / dark) & GLOBAL STYLES
+   Qadre landing · DESIGN TOKENS (light / dark) & GLOBAL STYLES
    ========================================================================== */
 
+/* Marca: los mismos valores que QadreColors y QadreTheme en la app (packages/core_shared/lib/src/theme) */
 :root {
   color-scheme: dark;
-  --bg: #07090e;
-  --bg-surface: #0b1018;
-  --bg-elev: #111827;
-  --card: rgba(17, 24, 39, 0.62);
-  --card-solid: #0f1622;
-  --card-hover: rgba(30, 41, 59, 0.7);
+  --bg: #000000;
+  --bg-surface: #0b0b0d;
+  --bg-elev: #1c1c1e;
+  --card: rgba(28, 28, 30, 0.62);
+  --card-solid: #1c1c1e;
+  --card-hover: rgba(44, 44, 46, 0.7);
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
-  --nav-bg: rgba(7, 9, 14, 0.72);
-  --input-bg: rgba(7, 9, 14, 0.7);
+  --nav-bg: rgba(0, 0, 0, 0.72);
+  --input-bg: rgba(0, 0, 0, 0.6);
   --shadow: 0 24px 48px -20px rgba(0, 0, 0, 0.7);
   --soft: rgba(255, 255, 255, 0.04);
 
-  --text: #f1f5f9;
-  --text-2: #cbd5e1;
-  --muted: #94a3b8;
+  --text: #f2f2f7;
+  --text-2: #d1d1d6;
+  --muted: #98989f;
 
-  --brand: #10b981;
-  --brand-2: #34d399;
-  --brand-ink: #052e1f;
+  --brand: #14cc05;
+  --brand-2: #4be03f;
+  --brand-fill: linear-gradient(135deg, #22dd12 0%, #14cc05 100%);
+  --on-brand: #111111;
+  --brand-glow: rgba(20, 204, 5, 0.45);
+  --title-gradient: linear-gradient(110deg, #14cc05 0%, #7bf070 35%, #14cc05 70%, #14cc05 100%);
   --cyan: #06b6d4;
   --amber: #f59e0b;
   --violet: #8b5cf6;
   --danger: #f87171;
-  --brand-tint: rgba(16, 185, 129, 0.12);
+  --brand-tint: rgba(20, 204, 5, 0.12);
 
-  --glow-a: rgba(16, 185, 129, 0.18);
-  --glow-b: rgba(6, 182, 212, 0.14);
+  --glow-a: rgba(20, 204, 5, 0.16);
+  --glow-b: rgba(20, 204, 5, 0.08);
   --grid-line: rgba(255, 255, 255, 0.035);
 
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #f6f8fb;
-  --bg-surface: #eef2f7;
+  --bg: #f5f5f7;
+  --bg-surface: #ececf0;
   --bg-elev: #ffffff;
   --card: rgba(255, 255, 255, 0.78);
   --card-solid: #ffffff;
   --card-hover: rgba(255, 255, 255, 0.95);
   --border: rgba(15, 23, 42, 0.09);
   --border-strong: rgba(15, 23, 42, 0.18);
-  --nav-bg: rgba(246, 248, 251, 0.78);
+  --nav-bg: rgba(245, 245, 247, 0.78);
   --input-bg: #ffffff;
   --shadow: 0 24px 48px -24px rgba(15, 23, 42, 0.22);
   --soft: rgba(15, 23, 42, 0.035);
 
-  --text: #0b1220;
-  --text-2: #334155;
-  --muted: #64748b;
+  --text: #1d1d1f;
+  --text-2: #3a3a3c;
+  --muted: #6e6e73;
 
-  --brand: #059669;
-  --brand-2: #047857;
+  --brand: #0b7303;
+  --brand-2: #0f9a04;
+  --brand-fill: linear-gradient(135deg, #0d8603 0%, #0b7303 100%);
+  --on-brand: #ffffff;
+  --brand-glow: rgba(15, 154, 4, 0.4);
+  --title-gradient: linear-gradient(110deg, #0b7303 0%, #0f9a04 35%, #0b7303 70%, #0b7303 100%);
   --danger: #dc2626;
-  --brand-tint: rgba(5, 150, 105, 0.1);
+  --brand-tint: rgba(15, 154, 4, 0.1);
 
-  --glow-a: rgba(16, 185, 129, 0.16);
-  --glow-b: rgba(6, 182, 212, 0.12);
+  --glow-a: rgba(20, 204, 5, 0.14);
+  --glow-b: rgba(20, 204, 5, 0.08);
   --grid-line: rgba(15, 23, 42, 0.05);
 }
 
@@ -96,7 +104,7 @@ body {
 
 ::selection {
   background: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
 }
 
 :focus-visible {

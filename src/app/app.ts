@@ -209,7 +209,7 @@ export class App {
       desc: 'Para empezar a vender organizado sin pagar nada.',
       priceMonthly: 0,
       features: [
-        'Punto de venta, caja y turnos de efectivo',
+        'Punto de venta al detal y mayorista, con caja por turnos',
         'Hasta 150 ventas al mes',
         'Inventario hasta 50 productos con alertas de stock bajo',
         'Agenda de citas (negocios de servicios)',
@@ -266,6 +266,7 @@ export class App {
       title: 'Ventas y caja',
       rows: [
         { label: 'Punto de venta (POS)', values: [true, true, true] },
+        { label: 'Venta al detal y mayorista con tope de descuento', values: [true, true, true] },
         { label: 'Ventas al mes', values: ['Hasta 150', 'Ilimitadas', 'Ilimitadas'] },
         { label: 'Apertura y cierre de caja por turnos', values: [true, true, true] },
         { label: 'Tickets en imagen y PDF para WhatsApp', values: [true, true, true] },
@@ -277,6 +278,7 @@ export class App {
       rows: [
         { label: 'Productos en inventario', values: ['Hasta 50', 'Ilimitados', 'Ilimitados'] },
         { label: 'Catálogo digital con pedidos por WhatsApp', values: [false, true, true] },
+        { label: 'Resultados del catálogo: visitas y contactos', values: [false, true, true] },
         { label: 'Pósters de marketing al mes', values: ['3', '30', '100'] },
       ],
     },
@@ -305,18 +307,31 @@ export class App {
     },
   ];
 
+  // Nombres de menús y botones verificados contra apps/qadre_web/lib/src/screens del repo Qadre
   readonly guides: Guide[] = [
     {
       id: 'vender',
       title: 'Abrir caja y vender',
       plan: 'Todos los planes',
       steps: [
-        'Entra a Ventas. Si la caja está cerrada, toca "Abrir caja" y escribe el efectivo con el que empiezas el turno.',
-        'En la pestaña Vender, busca el producto por nombre o código y tócalo para agregarlo a la venta.',
-        'Toca "Cobrar" y elige cómo pagó el cliente: efectivo, tarjeta o transferencia.',
-        'Confirma con "Cobrar venta". El stock de cada producto se descuenta solo.',
-        'Envía el ticket con "Enviar por WhatsApp" o descárgalo en imagen o PDF.',
-        'Al terminar el turno toca "Cerrar caja": Qadre te muestra el efectivo esperado y la diferencia.',
+        'Entra a Ventas. Si la caja está cerrada, toca "Abrir caja" y escribe la base inicial: el efectivo con el que empiezas el turno.',
+        'En la pestaña Vender, busca el producto y tócalo para agregarlo a la venta. Puedes cambiar la vista entre cuadrícula, compacta y lista.',
+        'Toca "Cobrar", deja la venta en Detal o cámbiala a Mayorista y elige cómo pagó el cliente: efectivo, tarjeta o transferencia.',
+        'Confirma la venta. Las existencias de cada producto se descuentan solas.',
+        'Envía el ticket por WhatsApp o descárgalo. Todas tus ventas quedan en la pestaña Historial.',
+        'Al terminar el turno abre la caja desde Ventas, escribe el efectivo contado y toca "Cerrar caja": Qadre te muestra lo esperado y la diferencia.',
+      ],
+    },
+    {
+      id: 'mayorista',
+      title: 'Venta mayorista',
+      plan: 'Todos los planes',
+      steps: [
+        'En Ajustes › Negocio define hasta qué descuento puede dar tu equipo sin pedirte permiso y toca "Guardar tope".',
+        'En Ventas agrega los productos, toca "Cobrar" y elige "Mayorista".',
+        'Toca el precio de un producto para cambiarlo. Aplica solo a esa venta y queda registrado con el nombre de quien la hizo.',
+        'Si el descuento pasa el tope, toca "Autorizar una venta" en Ajustes › Negocio, elige hasta cuánto autorizas y crea el código.',
+        'Díctale el código a tu vendedor: sirve para una sola venta y vence en 10 minutos.',
       ],
     },
     {
@@ -324,11 +339,11 @@ export class App {
       title: 'Agregar productos',
       plan: 'Todos los planes',
       steps: [
-        'Entra a Inventario y toca "Nuevo producto".',
+        'Entra a Inventario y toca "Nuevo". Si también ofreces servicios, el formulario te deja elegir entre producto y servicio.',
         'Escribe el nombre, el precio de venta y el costo unitario: con el costo, Qadre calcula tu ganancia.',
-        'Indica las existencias y el stock mínimo. Cuando un producto baje de ese número, te avisa.',
+        'Indica las existencias y el stock mínimo. Cuando un producto baje de ese número, lo verás en "Stock bajo".',
         'Agrega una foto para reconocerlo rápido al vender y para mostrarlo en tu catálogo.',
-        'Guarda. El producto ya aparece en Ventas, listo para vender.',
+        'Guarda. El producto ya aparece en Ventas, listo para vender. Desde el mismo inventario puedes ponerlo en promoción.',
       ],
     },
     {
@@ -349,8 +364,9 @@ export class App {
       plan: 'Desde el plan Pro',
       steps: [
         'Entra a Ajustes › Pagos y agrega tu WhatsApp y tus medios de pago.',
-        'En Ajustes › Catálogo elige el estilo de tu tienda y toca "Publicar catálogo".',
-        'Ve a Marketing › Catálogo y comparte tu enlace con "Enviar por WhatsApp", o toca "Descargar QR" para imprimirlo.',
+        'En Ajustes › Catálogo abre "Publicar y compartir", activa "Publicar catálogo" y, si quieres que te encuentren en buscadores, "Aparecer en Google".',
+        'Personalízalo en "Estilo y colores", "Portada" y "Textos", y ordena novedades, promociones, productos y servicios en "Orden de secciones". Toca "Guardar".',
+        'Ve a Marketing › Catálogo para copiar tu enlace, enviarlo por WhatsApp o descargar el código QR.',
         'Tus clientes eligen productos, arman el carrito y el pedido te llega por WhatsApp con el total.',
       ],
     },
@@ -361,9 +377,20 @@ export class App {
       steps: [
         'Entra a Marketing › Crear póster.',
         'Elige el producto y el formato: post cuadrado, historia o volante.',
-        'Ajusta el estilo y los textos; la foto y el precio salen de tu inventario.',
-        'Toca "Compartir póster" para publicarlo en tus estados o descárgalo.',
+        'Escoge una plantilla y ajusta colores y textos; la foto y el precio salen de tu inventario. El asistente de diseño te ayuda con ideas y contraste.',
+        'Toca "Compartir por WhatsApp" para enviarlo o "Descargar PNG" para guardarlo.',
         'Con "Por lote" creas pósters de varios productos a la vez.',
+      ],
+    },
+    {
+      id: 'resultados',
+      title: 'Novedades y resultados',
+      plan: 'Desde el plan Pro',
+      steps: [
+        'En Marketing › Publicaciones toca el botón + y sube una foto o video que ya tengas.',
+        'Únelo a un producto o servicio. Aparece en tu catálogo, en "Novedades".',
+        'En Marketing › Resultados mira cuántas personas visitaron tu catálogo, agregaron al carrito y te escribieron por WhatsApp.',
+        'Revisa "Lo que más mueve tu catálogo" para saber qué productos compartir más.',
       ],
     },
     {
@@ -371,10 +398,11 @@ export class App {
       title: 'Agenda de citas',
       plan: 'Negocios de servicios · reservas en línea desde Pro',
       steps: [
-        'En Servicios toca "Nuevo servicio" y escribe el nombre, la duración y el precio.',
-        'Activa "Mostrar en el catálogo público" si quieres que tus clientes reserven en línea.',
-        'En Agenda toca "Nueva cita": elige el servicio, el cliente, la hora y el profesional. Qadre te avisa si la hora se cruza con otra cita.',
-        'El día de la cita, envíale al cliente el recordatorio por WhatsApp desde la agenda.',
+        'En Inventario toca "Nuevo", elige servicio y escribe el nombre, la duración y el precio. También puedes crear paquetes de varias sesiones o pedir un anticipo.',
+        'En Ajustes › Negocio, en "Agenda y reservas", define quién atiende y tu horario. Activa "Recibir reservas desde el catálogo" si quieres reservas en línea.',
+        'En Agenda toca "Nueva cita" o un espacio libre: elige el servicio, el cliente, la hora y quién atiende. Qadre te avisa si la hora se cruza con otra cita.',
+        'Para reprogramar, arrastra la cita a otra hora en la vista de día o semana.',
+        'Envíale el recordatorio al cliente por WhatsApp desde la agenda y, al terminar, cobra la cita ahí mismo.',
       ],
     },
     {
@@ -382,10 +410,11 @@ export class App {
       title: 'Equipo y asistencia',
       plan: 'Usuarios desde Pro · asistencia en Negocio Total',
       steps: [
-        'En Equipo › Perfiles toca "Nuevo perfil" y elige el rol: Gerente, Supervisor o Colaborador.',
-        'En Equipo › Turnos programa la semana de cada persona.',
-        'Cada colaborador marca "Iniciar turno", sus pausas y "Terminar turno" en Equipo › Asistencia.',
-        'El reporte del mes muestra horas trabajadas, horas extra, recargos y ausencias.',
+        'En Equipo › Perfiles toca "Nuevo perfil" y elige el perfil: Gerente, Supervisor o Colaborador.',
+        'En Equipo › Turnos programa la semana de cada persona, con sus descansos y almuerzos.',
+        'Cada colaborador marca en Equipo "Iniciar turno", "Descanso", "Almuerzo" y "Terminar turno".',
+        'En Novedades se piden y aprueban salidas tempranas, horas extra y ausencias.',
+        'En Asistencia ves días y horas trabajadas, recargos, llegadas tarde y ausencias.',
       ],
     },
   ];
@@ -410,7 +439,7 @@ export class App {
       id: 0,
       question: '¿Necesito instalar algún programa?',
       answer:
-        'No. Qadre funciona en la nube desde el navegador de tu celular, tablet o computador. Si usas Android, también puedes instalar la app para imprimir tickets en impresora térmica.',
+        'No. Qadre funciona en la nube desde el navegador de tu celular, tablet o computador. Si usas Android, también puedes instalar Qadre pos para imprimir tickets en impresora térmica.',
     },
     {
       id: 1,
@@ -422,13 +451,13 @@ export class App {
       id: 2,
       question: '¿Puedo imprimir tickets en mi mostrador?',
       answer:
-        'Sí. Desde la app de Android puedes imprimir en impresoras térmicas Bluetooth y abrir el cajón monedero. En cualquier dispositivo puedes compartir el ticket como imagen o PDF por WhatsApp.',
+        'Sí. Desde Qadre pos, la app de Android, puedes imprimir en impresoras térmicas Bluetooth y abrir el cajón monedero. En cualquier dispositivo puedes compartir el ticket como imagen o PDF por WhatsApp.',
     },
     {
       id: 3,
       question: '¿Cómo funciona el catálogo digital con pedidos por WhatsApp?',
       answer:
-        'Desde el plan Pro, Qadre crea un enlace y un código QR para tu tienda (app.qadre.net/c/tu-tienda). Tus clientes eligen productos, arman el carrito y el pedido te llega por WhatsApp con el total.',
+        'Desde el plan Pro, Qadre crea un enlace y un código QR para tu tienda (app.qadre.net/c/tu-tienda). Tus clientes eligen productos, arman el carrito y el pedido te llega por WhatsApp con el total. Puedes personalizar su estilo y permitir que aparezca en Google.',
     },
     {
       id: 4,
@@ -441,6 +470,12 @@ export class App {
       question: '¿Cómo pago mi plan?',
       answer:
         'Por ahora activamos tu plan cuando nos confirmas el pago por WhatsApp o correo. Si un plan pago vence, tu negocio pasa a Emprendedor sin perder datos.',
+    },
+    {
+      id: 6,
+      question: '¿Puedo vender al detal y por mayor?',
+      answer:
+        'Sí. Al cobrar eliges Detal o Mayorista y ajustas el precio de cada producto para esa venta. Tú defines el tope de descuento de tu equipo y, si hace falta más, autorizas una sola venta con un código que vence en 10 minutos.',
     },
   ];
 

@@ -31,12 +31,7 @@
   <div class="intro-panel intro-top"></div>
   <div class="intro-panel intro-bottom"></div>
   <div class="intro-logo">
-    <img class="intro-icon on-dark" src="brand/icon-dark.png" alt="" width="124" height="124" />
-    <img class="intro-icon on-light" src="brand/icon-light.png" alt="" width="124" height="124" />
-    <div class="intro-word">
-      <img class="on-dark" src="brand/wordmark-dark.png" alt="" width="300" height="121" />
-      <img class="on-light" src="brand/wordmark-light.png" alt="" width="300" height="121" />
-    </div>
+    <img class="intro-mark" src="brand/qadre-logo.png" alt="" width="430" height="142" />
   </div>
   <div class="intro-bar"></div>
 </div>
@@ -56,10 +51,7 @@
 <header class="navbar" [class.scrolled]="scrolled() || mobileMenuOpen()">
   <div class="nav-container">
     <a href="#" class="brand-logo" aria-label="Qadre, inicio">
-      <img class="brand-icon on-dark" src="brand/icon-dark.png" alt="" width="40" height="40" />
-      <img class="brand-icon on-light" src="brand/icon-light.png" alt="" width="40" height="40" />
-      <img class="brand-wordmark on-dark" src="brand/wordmark-dark.png" alt="Qadre, tu negocio al día" width="300" height="121" />
-      <img class="brand-wordmark on-light" src="brand/wordmark-light.png" alt="Qadre, tu negocio al día" width="300" height="121" />
+      <img class="brand-mark" src="brand/qadre-logo.png" alt="Qadre, gestiona todo, sin límites" width="430" height="142" />
     </a>
 
     <nav class="nav-links" aria-label="Secciones" #navLinks (mouseleave)="snapIndicator()">
@@ -98,7 +90,7 @@
       </button>
       <a href="/tienda" class="btn btn-ghost hide-sm">Apps</a>
       <a href="https://app.qadre.net" target="_blank" rel="noopener" class="btn btn-ghost hide-sm">Iniciar sesión</a>
-      <a href="https://app.qadre.net/#/register" target="_blank" rel="noopener" class="btn btn-primary hide-sm">
+      <a href="https://app.qadre.net/registro" target="_blank" rel="noopener" class="btn btn-primary hide-sm">
         <span>Probar gratis</span>
         <svg class="ico"><use href="#i-arrow" /></svg>
       </a>
@@ -130,7 +122,7 @@
         <a href="/tienda" (click)="closeMobileMenu()">Tienda de apps</a>
         <div class="mobile-cta-group">
           <a href="https://app.qadre.net" target="_blank" rel="noopener" class="btn btn-secondary w-full">Iniciar sesión</a>
-          <a href="https://app.qadre.net/#/register" target="_blank" rel="noopener" class="btn btn-primary w-full">Empezar 15 días gratis</a>
+          <a href="https://app.qadre.net/registro" target="_blank" rel="noopener" class="btn btn-primary w-full">Empezar 15 días gratis</a>
         </div>
       </div>
     </div>
@@ -144,7 +136,7 @@
       <div class="hero-content">
         <div class="badge-pill enter" style="--d: 0">
           <span class="pulse-dot"></span>
-          <span>Plataforma Cloud POS & Catálogo WhatsApp</span>
+          <span>Gestiona todo, sin límites</span>
         </div>
 
         <h1 class="hero-title">
@@ -153,11 +145,11 @@
         </h1>
 
         <p class="hero-lead enter" style="--d: 3">
-          Controla tu negocio desde cualquier dispositivo sin instalar programas pesados. Registra cada venta al instante, cobra tus fiados con comprobantes por WhatsApp y comparte tu tienda online en segundos.
+          Controla tu negocio desde cualquier dispositivo sin instalar programas pesados. Vende al detal o por mayor, cobra tus fiados con comprobantes por WhatsApp y comparte tu catálogo en línea en segundos.
         </p>
 
         <div class="hero-actions enter" style="--d: 4">
-          <a href="https://app.qadre.net/#/register" target="_blank" rel="noopener" class="btn btn-primary btn-lg shine">
+          <a href="https://app.qadre.net/registro" target="_blank" rel="noopener" class="btn btn-primary btn-lg shine">
             <span>Comenzar prueba gratis de 15 días</span>
             <svg class="ico"><use href="#i-arrow" /></svg>
           </a>
@@ -190,7 +182,7 @@
             [src]="theme() === 'dark' ? 'img/app-inicio-dark.webp' : 'img/app-inicio-light.webp'"
             width="1600"
             height="919"
-            alt="Inicio de Qadre: ventas de hoy, últimos 7 días, ticket promedio, gráfica de ventas y productos más vendidos"
+            alt="Inicio de Qadre: ventas de hoy y de 7 días, ticket promedio, caja, gráfica de la semana y productos más vendidos"
             fetchpriority="high" />
         </div>
 
@@ -209,7 +201,7 @@
     </div>
   </section>
 
-  <!-- ¿PARA QUÉ SIRVE QADRE? -->
+  <!-- ¿PARA QUÉ SIRVE Qadre? -->
   <section id="proposito" class="section-container">
     <div class="container">
       <div class="section-head reveal">
@@ -225,7 +217,7 @@
           <div class="icon-tile"><svg class="ico"><use href="#i-box" /></svg></div>
           <h3>Para tiendas de productos</h3>
           <p>
-            Vende en mostrador o a domicilio. Administra tu catálogo con fotos, controla existencias con alertas de stock bajo y comparte tu catálogo por WhatsApp.
+            Vende en mostrador o a domicilio. Cobra al detal o con precio mayorista, controla existencias con alertas de stock bajo y comparte tu catálogo por WhatsApp.
           </p>
           <ul class="checklist">
             <li><svg class="ico ico-check"><use href="#i-check" /></svg> Punto de venta ágil en computador, tablet o celular.</li>
@@ -243,8 +235,8 @@
             Ideal para barberías, salones de belleza, estéticas, spas, consultorios o talleres. Organiza tu agenda y tu personal sin cruces de horario.
           </p>
           <ul class="checklist">
-            <li><svg class="ico ico-check"><use href="#i-check" /></svg> Agenda del día con el estado de cada cita.</li>
-            <li><svg class="ico ico-check"><use href="#i-check" /></svg> Cada cita con su profesional, sin cruces de horario.</li>
+            <li><svg class="ico ico-check"><use href="#i-check" /></svg> Agenda por día o semana: arrastra una cita para moverla.</li>
+            <li><svg class="ico ico-check"><use href="#i-check" /></svg> Paquetes de varias sesiones y anticipos para reservar.</li>
             <li><svg class="ico ico-check"><use href="#i-check" /></svg> Registro de asistencia (entrada y salida) en Negocio Total.</li>
             <li><svg class="ico ico-check"><use href="#i-check" /></svg> Recordatorio de la cita al cliente por WhatsApp.</li>
           </ul>
@@ -287,12 +279,13 @@
           </div>
           <h3>Punto de venta (POS) y control de caja</h3>
           <p>
-            Registra ventas en segundos desde computador, tablet o celular. Cobra en efectivo, tarjeta, transferencia o a crédito, y abre y cierra tu caja por turnos con cuadre de efectivo.
+            Registra ventas en segundos desde computador, tablet o celular. Cobra al detal o por mayor, en efectivo, tarjeta, transferencia o a crédito, y cierra tu caja por turnos con cuadre de efectivo. Tú decides el tope de descuento de tu equipo y autorizas excepciones con un código.
           </p>
           <div class="feature-tags">
             <span class="tag">Impresora térmica Bluetooth (Android)</span>
             <span class="tag">Ticket en imagen y PDF</span>
             <span class="tag">Caja por turnos</span>
+            <span class="tag">Venta mayorista</span>
           </div>
         </div>
 
@@ -329,10 +322,11 @@
           </div>
           <h3>Catálogo digital web y QR</h3>
           <p>
-            Tu vitrina virtual (ej. <code>app.qadre.net/c/tu-tienda</code>). Tus clientes navegan y envían el carrito directo a tu WhatsApp.
+            Tu vitrina virtual (ej. <code>app.qadre.net/c/tu-tienda</code>). Elige estilo, colores y orden de las secciones, aparece en Google y recibe el carrito directo en tu WhatsApp.
           </p>
           <div class="feature-tags">
             <span class="tag">Código QR imprimible</span>
+            <span class="tag">Aparece en Google</span>
             <span class="tag">Pedidos listos por chat</span>
           </div>
         </div>
@@ -342,11 +336,12 @@
             <span class="icon-tile violet"><svg class="ico"><use href="#i-image" /></svg></span>
             <span class="bento-badge">Vende más</span>
           </div>
-          <h3>Estudio de marketing y pósters</h3>
-          <p>Crea pósters para tus estados de WhatsApp e Instagram en un clic con las fotos y precios de tus productos.</p>
+          <h3>Marketing, pósters y resultados</h3>
+          <p>Crea pósters con las fotos y precios de tus productos, publica novedades en tu catálogo y mira cuántas personas lo visitan y te escriben.</p>
           <div class="feature-tags">
             <span class="tag">Generador de pósters</span>
-            <span class="tag">Formato historias 9:16</span>
+            <span class="tag">Post, historia y volante</span>
+            <span class="tag">Visitas del catálogo</span>
           </div>
         </div>
 
@@ -390,13 +385,13 @@
           <div class="step-number">2</div>
           <div class="step-time">Paso 2</div>
           <h4>Configura tus productos</h4>
-          <p>Agrega tus productos o servicios con foto, precio y stock.</p>
+          <p>En Inventario toca «Nuevo» y agrega productos o servicios con foto, precio y existencias.</p>
         </div>
         <div class="step-card glass-panel" style="--i: 2">
           <div class="step-number">3</div>
           <div class="step-time">Paso 3</div>
           <h4>Personaliza tu marca</h4>
-          <p>Sube tu logo, define tus medios de pago (Nequi, Bancolombia, QR) y activa tu catálogo.</p>
+          <p>En Ajustes sube tu logo, elige tu color, define tus medios de pago y publica tu catálogo.</p>
         </div>
         <div class="step-card glass-panel active-step" style="--i: 3">
           <div class="step-number">4</div>
@@ -484,7 +479,7 @@
             <span><strong>20% OFF extra.</strong> Si eliges pago anual.</span>
           </div>
         </div>
-        <a href="https://app.qadre.net/#/register" target="_blank" rel="noopener" class="btn btn-primary btn-lg shine">
+        <a href="https://app.qadre.net/registro" target="_blank" rel="noopener" class="btn btn-primary btn-lg shine">
           Reclamar mis 15 días gratis
           <svg class="ico"><use href="#i-arrow" /></svg>
         </a>
@@ -548,7 +543,7 @@
               }
             </ul>
 
-            <a href="https://app.qadre.net/#/register" target="_blank" rel="noopener" class="btn w-full" [ngClass]="plan.ctaClass">
+            <a href="https://app.qadre.net/registro" target="_blank" rel="noopener" class="btn w-full" [ngClass]="plan.ctaClass">
               {{ plan.cta }}
             </a>
           </div>
@@ -658,7 +653,7 @@
             </a>
             <a class="info-row" href="https://app.qadre.net" target="_blank" rel="noopener">
               <span class="icon-tile violet"><svg class="ico"><use href="#i-globe" /></svg></span>
-              <div><strong>Plataforma web</strong><p>app.qadre.net</p></div>
+              <div><strong>Qadre shop (app web)</strong><p>app.qadre.net</p></div>
             </a>
           </div>
 
@@ -709,13 +704,13 @@
               <label for="message">¿Qué te gustaría mejorar en tu negocio?</label>
               <textarea id="message" name="message" rows="3" [(ngModel)]="contactData.message" placeholder="Ej. Quiero controlar mis fiados y tener un catálogo web..."></textarea>
             </div>
-                        <div class="form-checkbox-group">
+            <div class="form-checkbox-group">
               <label class="form-checkbox" for="terms">
                 <input type="checkbox" id="terms" name="terms" [(ngModel)]="contactData.terms" required />
                 <span class="form-checkbox-text">
                   Autorizo el tratamiento de mis datos personales de acuerdo con la
                   <a href="javascript:void(0)" (click)="openPrivacyModal($event)">Política de Tratamiento de Datos (Ley 1581 de 2012)</a>
-                  para ser contactado con fines informativos, de asesoría y demostración comercial de QADRE. *
+                  para ser contactado con fines informativos, de asesoría y demostración comercial de Qadre. *
                 </span>
               </label>
             </div>
@@ -740,10 +735,7 @@
   <div class="container footer-content">
     <div class="footer-brand">
       <div class="brand-logo">
-        <img class="brand-icon on-dark" src="brand/icon-dark.png" alt="" width="40" height="40" />
-        <img class="brand-icon on-light" src="brand/icon-light.png" alt="" width="40" height="40" />
-        <img class="brand-wordmark on-dark" src="brand/wordmark-dark.png" alt="Qadre, tu negocio al día" width="300" height="121" />
-        <img class="brand-wordmark on-light" src="brand/wordmark-light.png" alt="Qadre, tu negocio al día" width="300" height="121" />
+        <img class="brand-mark" src="brand/qadre-logo.png" alt="Qadre, gestiona todo, sin límites" width="430" height="142" />
       </div>
       <p class="footer-text">
         La plataforma en la nube para puntos de venta, inventario, cuentas por cobrar y catálogos interactivos. Hecha para hacer crecer tu negocio.
@@ -754,10 +746,10 @@
       <div class="footer-col">
         <h5>Plataforma</h5>
         <a href="https://app.qadre.net" target="_blank" rel="noopener">Ingresar a la app</a>
-        <a href="https://app.qadre.net/#/register" target="_blank" rel="noopener">Crear cuenta gratis</a>
+        <a href="https://app.qadre.net/registro" target="_blank" rel="noopener">Crear cuenta gratis</a>
         <a href="#funciones">Funcionalidades</a>
         <a href="#planes">Planes y precios</a>
-        <a href="/tienda">Tienda de apps (Qadre POS)</a>
+        <a href="/tienda">Tienda de apps (Qadre pos)</a>
       </div>
       <div class="footer-col">
         <h5>Soluciones</h5>
@@ -778,7 +770,7 @@
 
   <div class="footer-bottom">
     <div class="container bottom-wrap">
-      <span>© {{ year }} QADRE. Todos los derechos reservados.</span>
+      <span>© {{ year }} Qadre. Todos los derechos reservados.</span>
       <a href="javascript:void(0)" (click)="openPrivacyModal($event)" class="legal-link">Tratamiento de Datos (Ley 1581 de 2012)</a>
       <a class="credit" href="#" aria-label="Diseñado por The Nexus Dev">
         <span>Diseñado por</span>
@@ -800,12 +792,12 @@
       </div>
       <div class="modal-body">
         <p class="modal-intro">
-          En cumplimiento de la <strong>Ley Estatutaria 1581 de 2012</strong>, el <strong>Decreto Reglamentario 1377 de 2013</strong> y demás normas concordantes de la República de Colombia, la plataforma <strong>QADRE</strong> informa a los usuarios, clientes y titulares de la información los lineamientos bajo los cuales realiza el tratamiento y protección de sus datos personales.
+          En cumplimiento de la <strong>Ley Estatutaria 1581 de 2012</strong>, el <strong>Decreto Reglamentario 1377 de 2013</strong> y demás normas concordantes de la República de Colombia, la plataforma <strong>Qadre</strong> informa a los usuarios, clientes y titulares de la información los lineamientos bajo los cuales realiza el tratamiento y protección de sus datos personales.
         </p>
 
         <h4>1. Responsable del Tratamiento</h4>
         <p>
-          <strong>Plataforma QADRE</strong><br />
+          <strong>Plataforma Qadre</strong><br />
           Sitio web: <a href="https://qadre.net" target="_blank" rel="noopener">https://qadre.net</a><br />
           Canal oficial para el ejercicio de derechos de Habeas Data: <strong>soporte&#64;qadre.net</strong>
         </p>
@@ -823,7 +815,7 @@
         <h4>3. Finalidades del Tratamiento</h4>
         <p>Los datos personales recolectados serán utilizados exclusivamente para los siguientes fines legítimos:</p>
         <ul>
-          <li>Gestionar, tramitar y responder oportunamente a su solicitud de información, demostración guiada o cotización de la plataforma QADRE.</li>
+          <li>Gestionar, tramitar y responder oportunamente a su solicitud de información, demostración guiada o cotización de la plataforma Qadre.</li>
           <li>Brindarle asesoría comercial y acompañamiento técnico en la puesta en marcha de su negocio (catálogo digital, POS e inventario).</li>
           <li>Habilitar el período de prueba gratuito de 15 días con acceso a las funciones completas del sistema.</li>
           <li>Enviar información estrictamente relacionada con el servicio, avisos de mantenimiento, actualizaciones de la plataforma y soporte.</li>
@@ -831,13 +823,13 @@
 
         <h4>4. Confidencialidad y Seguridad de la Información</h4>
         <p>
-          QADRE implementa medidas técnicas, humanas y administrativas para garantizar la confidencialidad e integridad de sus datos personales. <strong>Bajo ninguna circunstancia vendemos, alquilamos ni comercializamos sus datos con terceros</strong>. Toda la comunicación entre su navegador y nuestros servidores viaja cifrada mediante certificados SSL/TLS con altos estándares de seguridad.
+          Qadre implementa medidas técnicas, humanas y administrativas para garantizar la confidencialidad e integridad de sus datos personales. <strong>Bajo ninguna circunstancia vendemos, alquilamos ni comercializamos sus datos con terceros</strong>. Toda la comunicación entre su navegador y nuestros servidores viaja cifrada mediante certificados SSL/TLS con altos estándares de seguridad.
         </p>
 
         <h4>5. Derechos de los Titulares (Artículo 8 de la Ley 1581 de 2012)</h4>
         <p>Como titular de los datos personales, le asisten los siguientes derechos:</p>
         <ul>
-          <li><strong>Conocer, actualizar y rectificar</strong> sus datos personales frente a QADRE en cualquier momento.</li>
+          <li><strong>Conocer, actualizar y rectificar</strong> sus datos personales frente a Qadre en cualquier momento.</li>
           <li><strong>Solicitar prueba</strong> de la autorización otorgada para el tratamiento.</li>
           <li><strong>Ser informado</strong> sobre el uso específico que se ha dado a sus datos.</li>
           <li><strong>Revocar la autorización y/o solicitar la supresión</strong> de sus datos cuando considere que en el tratamiento no se respetan los principios, derechos y garantías legales.</li>
