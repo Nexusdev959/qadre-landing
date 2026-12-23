@@ -1,5 +1,5 @@
 /* ========================================================
-   QADRE LANDING · COMPONENT STYLES (tokens live in styles.css)
+   Qadre landing · COMPONENT STYLES (tokens live in styles.css)
    ======================================================== */
 
 :host {
@@ -43,38 +43,30 @@
   gap: 18px;
   animation: introLogoOut 0.5s var(--ease) 1.25s forwards;
 }
-.intro-icon {
-  width: 84px;
-  height: 84px;
-  border-radius: 22px;
-  animation: introIcon 0.8s var(--ease) both;
-  box-shadow: 0 0 60px rgba(8, 255, 14, 0.35);
-}
-.intro-word {
-  overflow: hidden;
-}
-.intro-word img {
-  height: 76px;
-  width: auto;
-  animation: introWord 0.8s var(--ease) 0.35s both;
+.intro-mark {
+  width: min(300px, 70vw);
+  height: auto;
+  padding: 28px 30px;
+  box-sizing: content-box;
+  border-radius: 32px;
+  background: #000;
+  box-shadow: 0 0 70px rgba(20, 204, 5, 0.3);
+  animation: introMark 0.8s var(--ease) both;
 }
 .intro-bar {
   position: absolute;
   left: 50%;
-  top: calc(50% + 70px);
+  top: calc(100% + 26px);
   width: 160px;
   height: 3px;
   margin-left: -80px;
   border-radius: 3px;
-  background: linear-gradient(90deg, var(--brand), var(--cyan));
+  background: linear-gradient(90deg, var(--brand), var(--brand-2));
   transform-origin: left;
   animation: introBar 1.1s var(--ease) 0.1s both, introLogoOut 0.4s var(--ease) 1.25s forwards;
 }
-@keyframes introIcon {
-  from { opacity: 0; transform: scale(0.4) rotate(-25deg); filter: blur(8px); }
-}
-@keyframes introWord {
-  from { opacity: 0; transform: translateX(-60%); }
+@keyframes introMark {
+  from { opacity: 0; transform: scale(0.86); filter: blur(8px); }
 }
 @keyframes introBar {
   from { transform: scaleX(0); }
@@ -90,10 +82,6 @@
 }
 @keyframes introDone {
   to { visibility: hidden; }
-}
-@media (max-width: 639px) {
-  .intro-icon { width: 60px; height: 60px; border-radius: 16px; }
-  .intro-word img { height: 54px; }
 }
 @media (prefers-reduced-motion: reduce) {
   :host { --intro: 0s; }
@@ -148,7 +136,7 @@
   z-index: 200;
   transform-origin: 0 50%;
   transform: scaleX(0);
-  background: linear-gradient(90deg, var(--brand), var(--cyan));
+  background: linear-gradient(90deg, var(--brand), var(--brand-2));
 }
 @supports (animation-timeline: scroll()) {
   .scroll-progress {
@@ -348,19 +336,18 @@
   color: var(--text);
 }
 
-.brand-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 11px;
-  box-shadow: 0 0 22px rgba(8, 255, 14, 0.25);
+/* Logo oficial siempre sobre negro, igual que el ícono de la app en los dos temas */
+.brand-mark {
+  height: 34px;
+  width: auto;
+  box-sizing: content-box;
+  padding: 6px 11px;
+  border-radius: 12px;
+  background: #000;
   transition: transform 0.6s var(--ease);
 }
-.brand-logo:hover .brand-icon {
-  transform: rotate(-10deg) scale(1.06);
-}
-.brand-wordmark {
-  height: 36px;
-  width: auto;
+.brand-logo:hover .brand-mark {
+  transform: scale(1.04);
 }
 
 /* Theme-dependent artwork */
@@ -653,13 +640,13 @@
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  color: #fff;
-  box-shadow: 0 8px 24px -8px rgba(16, 185, 129, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  background: var(--brand-fill);
+  color: var(--on-brand);
+  box-shadow: 0 8px 24px -8px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -8px rgba(16, 185, 129, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow: 0 14px 30px -8px var(--brand-glow), inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
 /* Light sweep across primary CTAs */
@@ -785,7 +772,7 @@
 }
 
 .gradient-text {
-  background: linear-gradient(110deg, #10b981 0%, #06b6d4 35%, #3b82f6 60%, #10b981 100%);
+  background: var(--title-gradient);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -842,7 +829,7 @@
   background: var(--card-solid);
   border: 1px solid var(--border-strong);
   border-radius: 20px;
-  box-shadow: var(--shadow), 0 0 80px -20px rgba(16, 185, 129, 0.35);
+  box-shadow: var(--shadow), 0 0 80px -20px var(--brand-glow);
   overflow: hidden;
   animation: floatY 7s ease-in-out infinite;
 }
@@ -853,7 +840,7 @@
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: conic-gradient(from var(--angle), transparent 60%, var(--brand), var(--cyan), transparent 90%);
+  background: conic-gradient(from var(--angle), transparent 60%, var(--brand), var(--brand-2), transparent 90%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -895,7 +882,7 @@
 }
 .dot-red { background: #ef4444; }
 .dot-yellow { background: #f59e0b; }
-.dot-green { background: #10b981; }
+.dot-green { background: #14cc05; }
 
 .window-url {
   color: var(--muted);
@@ -958,7 +945,7 @@
 .guide-tab.active {
   background: var(--brand);
   border-color: var(--brand);
-  color: var(--brand-ink);
+  color: var(--on-brand);
 }
 .guide-tab:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .guide-panel {
@@ -1322,15 +1309,15 @@
   z-index: 1;
 }
 .step-card.active-step .step-number {
-  background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
-  color: #04120c;
+  background: var(--brand-fill);
+  color: var(--on-brand);
   border-color: transparent;
-  box-shadow: 0 0 24px rgba(16, 185, 129, 0.5);
+  box-shadow: 0 0 24px var(--brand-glow);
 }
 .step-time {
   font-size: 0.72rem;
   font-weight: 800;
-  color: var(--cyan);
+  color: var(--brand);
   text-transform: uppercase;
   letter-spacing: 0.12em;
   margin-bottom: 0.5rem;
@@ -1354,7 +1341,7 @@
   border-radius: 28px;
   border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent);
   background:
-    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--cyan) 18%, transparent), transparent 50%),
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 50%),
     radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--brand) 18%, transparent), transparent 55%),
     var(--card);
   box-shadow: var(--shadow);
@@ -1436,7 +1423,7 @@
   transition: color 0.3s;
 }
 .billing-btn.active {
-  color: #fff;
+  color: var(--on-brand);
 }
 .discount-pill {
   background: var(--amber);
@@ -1464,7 +1451,7 @@
   border-color: transparent;
   background:
     linear-gradient(var(--card-solid), var(--card-solid)) padding-box,
-    conic-gradient(from var(--angle), var(--brand), var(--cyan), #3b82f6, var(--brand)) border-box;
+    conic-gradient(from var(--angle), var(--brand), var(--brand-2), var(--card-solid), var(--brand)) border-box;
   border: 2px solid transparent;
   animation: spin 6s linear infinite;
   box-shadow: var(--shadow), 0 30px 60px -30px color-mix(in srgb, var(--brand) 60%, transparent);
@@ -1473,8 +1460,8 @@
   position: absolute;
   top: -13px;
   right: 24px;
-  background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
-  color: #04120c;
+  background: var(--brand-fill);
+  color: var(--on-brand);
   font-size: 0.68rem;
   font-weight: 800;
   padding: 4px 12px;
@@ -1762,7 +1749,7 @@
 .faq-item.open .faq-icon {
   transform: rotate(135deg);
   background: var(--brand);
-  color: #fff;
+  color: var(--on-brand);
 }
 /* height auto animation via grid rows */
 .faq-answer {
@@ -2092,7 +2079,7 @@
     left: 12%;
     right: 12%;
     height: 2px;
-    background: linear-gradient(90deg, var(--brand), var(--cyan));
+    background: linear-gradient(90deg, var(--brand), var(--brand-2));
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 1.6s var(--ease) 0.4s;

@@ -1,12 +1,12 @@
 # Qadre Landing Page
 
-Landing page moderna desarrollada en **Angular 21** (Standalone Components, Signals y CSS Glassmorphism puro) para la plataforma **QADRE** (POS, Inventario, Créditos y Catálogo Digital).
+Landing page moderna desarrollada en **Angular 21** (Standalone Components, Signals y CSS Glassmorphism puro) para la plataforma **Qadre** (POS, Inventario, Créditos y Catálogo Digital).
 
 ---
 
 ## 🚀 Características
 - **Tecnología**: Angular 21 (Zero dependencias pesadas, compilación < 3 segundos, bundle transfer < 60 kB).
-- **Diseño**: Dark mode con gradientes Aurora, glassmorphism, microinteracciones y animaciones CSS fluidas.
+- **Diseño**: Identidad de la app (verde `#14CC05` sobre negro, Inter), modo claro y oscuro, glassmorphism, microinteracciones y animaciones CSS fluidas.
 - **Secciones incluidas**:
   1. **Hero**: Propuesta de valor, mockup interactivo del POS con preview de ticket en vivo y botones de acción rápida.
   2. **¿Para qué sirve?**: Problemas resueltos vs métodos tradicionales, diferenciando modo *Tienda de Productos* vs *Servicios con Citas*.

@@ -36,6 +36,15 @@ describe('App', () => {
     expect(el.querySelector('.guide-video iframe')?.getAttribute('src')).toBe('https://www.youtube-nocookie.com/embed/abc123');
   });
 
+  it('sends every sign-up button to the register route of the app', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const hrefs = [...el.querySelectorAll('a[href*="regist"]')].map((a) => a.getAttribute('href'));
+    expect(hrefs.length).toBeGreaterThan(0);
+    expect(new Set(hrefs)).toEqual(new Set(['https://app.qadre.net/registro']));
+  });
+
   it('sends the contact request to the API and reports the result', async () => {
     const app = TestBed.createComponent(App).componentInstance;
     const fetchMock = vi.fn().mockResolvedValue({ ok: true });

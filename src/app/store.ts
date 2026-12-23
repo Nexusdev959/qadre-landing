@@ -22,7 +22,7 @@ export interface StoreApp {
 export const STORE_APPS: StoreApp[] = [
   {
     id: 'pos',
-    name: 'Qadre POS',
+    name: 'Qadre pos',
     tagline: 'Punto de venta físico para Android',
     category: 'Punto de venta',
     icon: 'brand/logo-512.png',
@@ -31,8 +31,8 @@ export const STORE_APPS: StoreApp[] = [
     versionApi: '/public/pos-version',
     requirements: 'Android 8.0 o superior',
     about: [
-      'Convierte tu teléfono, tablet o terminal Android en un punto de venta físico de alta velocidad.',
-      'Reutiliza todo tu catálogo e inventario de Qadre, con soporte nativo para impresión térmica ESC/POS (Bluetooth y red, 58/80 mm) y apertura de cajón monedero.',
+      'Convierte tu teléfono, tablet o terminal Android en un punto de venta físico de alta velocidad, al detal o por mayor.',
+      'Reutiliza todo tu catálogo e inventario de Qadre shop, con soporte nativo para impresión térmica ESC/POS (Bluetooth y red, 58/80 mm) y apertura de cajón monedero.',
     ],
     highlights: [
       { icon: 'i-zap', title: 'Ventas al instante', text: 'Cobra en segundos con tu mismo catálogo e inventario.' },
@@ -40,7 +40,7 @@ export const STORE_APPS: StoreApp[] = [
       { icon: 'i-wallet', title: 'Cajón monedero', text: 'Apertura automática al cobrar en efectivo.' },
       { icon: 'i-trend', title: 'Siempre al día', text: 'Te avisa cuando hay una versión nueva para instalar.' },
     ],
-    screenshots: ['img/app-inicio-dark.webp', 'img/app-inicio-light.webp'],
+    screenshots: ['img/app-ventas-dark.webp', 'img/app-ventas-light.webp'],
   },
 ];
 
