@@ -29,6 +29,11 @@ export interface CompareGroup {
   rows: { label: string; values: (boolean | string)[] }[];
 }
 
+const CONTACT_TYPE_NOTES: Record<string, string | undefined> = {
+  mixto: 'Vende productos y atiende con citas (Ambos).',
+  event_rental_dj: 'Negocio de DJ, sonido y renta para eventos.',
+};
+
 // Guía paso a paso de una función; los nombres de menús y botones son los de la app
 export interface Guide {
   id: string;
@@ -100,7 +105,7 @@ export class App {
 
   readonly segments = [
     'Tiendas de barrio', 'Barberías', 'Salones de belleza', 'Tecnología', 'Ropa y calzado',
-    'Ferreterías', 'Droguerías', 'Spas', 'Panaderías', 'Consultorios', 'Papelerías', 'Talleres',
+    'Ferreterías', 'Droguerías', 'Spas', 'Panaderías', 'Consultorios', 'Papelerías', 'Talleres', 'DJ y sonido',
   ];
 
   private readonly sanitizer = inject(DomSanitizer);
@@ -295,6 +300,7 @@ export class App {
         { label: 'Usuarios', values: ['1', 'Hasta 3', 'Ilimitados'] },
         { label: 'Agenda de citas (negocios de servicios)', values: [true, true, true] },
         { label: 'Reservas en línea desde el catálogo', values: [false, true, true] },
+        { label: 'Eventos: cotizaciones, equipos y anticipos (DJ y renta)', values: [true, true, true] },
         { label: 'Control de asistencia y novedades', values: [false, false, true] },
       ],
     },
@@ -377,7 +383,7 @@ export class App {
       plan: 'Todos los planes',
       steps: [
         'Entra a Ajustes › Negocio, sube tu logo, escribe el nombre y elige tu color de marca: se usan en tus tickets y tu catálogo.',
-        'En "¿Qué vendes?" elige Productos, Servicios con cita o Ambos. Eso define los módulos que ves en el menú.',
+        'En "¿Qué vendes?" elige Productos, Servicios con cita, Ambos o DJ y eventos. Eso define los módulos que ves en el menú.',
         'En Ajustes › Contacto y pagos (en el celular, "Pagos") agrega tu WhatsApp, dirección, redes y cómo te pagan: cuenta, llave Bre-B, link de pago o el QR de tu banco.',
         'En Ajustes › Ticket elige el diseño y el mensaje de despedida, y mira cómo queda con una venta de ejemplo.',
         'Cuando cambias algo aparece la barra "Cambios sin guardar": toca "Guardar" para aplicarlo o "Descartar" para dejarlo como estaba.',
@@ -394,6 +400,32 @@ export class App {
         'En Ajustes › Negocio, en "Agenda y reservas", define quién atiende y tu horario.',
         'Agenda y cobra tus citas en Agenda, y vende tus productos en Ventas.',
         'Si publicas tu catálogo, tus clientes ven productos y servicios en el mismo enlace.',
+      ],
+    },
+    {
+      id: 'eventos',
+      title: 'Eventos: cotizar y cobrar',
+      plan: 'Negocios de DJ, sonido y renta · todos los planes',
+      steps: [
+        'Al crear tu cuenta elige "DJ, sonido y renta para eventos". Si ya la tienes, entra a Ajustes › Negocio, elige "DJ y eventos" en "¿Qué vendes?" y toca "Guardar".',
+        'En Eventos toca "Nuevo evento": escribe el nombre, el cliente, la fecha, el lugar y qué días salen y vuelven los equipos.',
+        'Toca "Agregar equipo o paquete". Si no alcanzan para esas fechas, Qadre te avisa. Toca "Cotizar" para guardar la cotización.',
+        'Cuando el cliente acepte, abre el evento y toca "Confirmar evento": los equipos quedan apartados.',
+        'Toca "Recibir pago" para registrar el anticipo y los abonos. Cada pago queda en Ventas › Historial con su ticket. Para recibir efectivo, la caja debe estar abierta.',
+        'Usa "Agregar gasto del evento" para anotar transporte o personal: el Gerente ve la ganancia de cada evento.',
+      ],
+    },
+    {
+      id: 'equipos',
+      title: 'Eventos: equipos y plantillas',
+      plan: 'Negocios de DJ, sonido y renta · todos los planes',
+      steps: [
+        'En Eventos › Plantillas toca "Cargar plantillas" para empezar con productos, paquetes, checklist y recordatorios de ejemplo. Luego ponles precio y cantidad en Inventario.',
+        'En "Paquetes y lo que llevan" define qué equipos incluye cada paquete. Al confirmar un evento se apartan solos.',
+        'El día del evento abre su checklist y marca en "Salida" cada equipo, o toca "Todo salió".',
+        'Al regresar, marca "Retorno" o "Todo volvió". Si algo se dañó o falta, escríbelo en la nota de esa pieza.',
+        'En "Recordatorios" del evento toca "Escribir" para enviarle al cliente el mensaje de WhatsApp con su fecha y saldo ya escritos.',
+        'Cuando todo haya vuelto, toca "Terminar evento".',
       ],
     },
     {
@@ -576,8 +608,8 @@ export class App {
       return;
     }
     this.contactStatus.set('sending');
-    // La API de contacto aún no acepta 'mixto': va como productos y se aclara en el mensaje
-    const both = d.type === 'mixto';
+    // La API de contacto publicada aún no acepta estos tipos: van como productos y se aclara en el mensaje
+    const note = CONTACT_TYPE_NOTES[d.type];
     try {
       const res = await fetch(`${API_URL}/public/contact`, {
         method: 'POST',
@@ -585,10 +617,10 @@ export class App {
         body: JSON.stringify({
           name: d.name.trim(),
           business: d.business.trim() || undefined,
-          type: both ? 'productos' : d.type,
+          type: note ? 'productos' : d.type,
           phone: d.phone.trim(),
           email: d.email.trim() || undefined,
-          message: [both ? 'Vende productos y atiende con citas (Ambos).' : '', d.message.trim()].filter(Boolean).join('\n') || undefined,
+          message: [note, d.message.trim()].filter(Boolean).join('\n') || undefined,
           website: d.website || undefined,
         }),
       });
