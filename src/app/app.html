@@ -7,6 +7,7 @@
     <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></symbol>
     <symbol id="i-scissors" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="14" r="4"/><path d="M12 6h.01"/></symbol>
     <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
     <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
     <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M2 10h20M16 15h2"/></symbol>
@@ -256,6 +257,21 @@
             <li><svg class="ico ico-check"><use href="#i-check" /></svg> Cambia de modo cuando quieras, desde Ajustes.</li>
           </ul>
           <div class="purpose-badge cyan">Modo: Ambos</div>
+        </div>
+
+        <div class="purpose-card glass-panel reveal" style="--i: 3">
+          <div class="icon-tile amber"><svg class="ico"><use href="#i-speaker" /></svg></div>
+          <h3>Para DJ, sonido y renta de eventos</h3>
+          <p>
+            Cotiza por fecha, aparta los equipos de cada fiesta y lleva la cuenta de anticipos y saldos en el mismo sistema.
+          </p>
+          <ul class="checklist">
+            <li><svg class="ico ico-check"><use href="#i-check" /></svg> Aviso si faltan equipos para la misma fecha.</li>
+            <li><svg class="ico ico-check"><use href="#i-check" /></svg> Checklist de salida y retorno de cada equipo.</li>
+            <li><svg class="ico ico-check"><use href="#i-check" /></svg> Anticipos y saldos en caja, ventas y reportes.</li>
+            <li><svg class="ico ico-check"><use href="#i-check" /></svg> Paquetes, recordatorios y mensajes de WhatsApp listos para editar.</li>
+          </ul>
+          <div class="purpose-badge amber">Modo: DJ y eventos</div>
         </div>
       </div>
 
@@ -702,6 +718,7 @@
                 <option value="productos">Tienda de productos (POS, inventario, catálogo)</option>
                 <option value="servicios">Servicios con citas (barbería, estética, consultorio)</option>
                 <option value="mixto">Ambos: vendo productos y atiendo con citas</option>
+                <option value="event_rental_dj">DJ, sonido y renta para eventos</option>
               </select>
             </div>
             <div class="form-group">

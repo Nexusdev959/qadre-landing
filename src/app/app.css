@@ -1129,6 +1129,9 @@
 .purpose-badge.cyan {
   --tone: var(--cyan);
 }
+.purpose-badge.amber {
+  --tone: var(--amber);
+}
 
 /* COMPARISON */
 .comparison-strip {
@@ -2028,9 +2031,6 @@
   .purpose-cards-grid {
     grid-template-columns: 1fr 1fr;
   }
-  .purpose-card:last-child {
-    grid-column: 1 / -1;
-  }
   .comparison-strip {
     grid-template-columns: 1fr auto 1fr;
     padding: 2.5rem;
@@ -2053,12 +2053,6 @@
 }
 
 @media (min-width: 1024px) {
-  .purpose-cards-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .purpose-card:last-child {
-    grid-column: auto;
-  }
   .nav-links {
     display: flex;
   }
