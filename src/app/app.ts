@@ -237,6 +237,7 @@ export class App {
         'Todo lo del plan Emprendedor',
         'Ventas y productos ilimitados',
         'Catálogo digital con pedidos por WhatsApp y reservas en línea',
+        'Panel de pedidos con seguimiento para el cliente',
         'Excel de renta para el contador',
         'Hasta 3 usuarios (gerente, supervisor, colaborador)',
         'Fiados y créditos con comprobante de abono',
@@ -283,6 +284,7 @@ export class App {
       rows: [
         { label: 'Productos en inventario', values: ['Hasta 50', 'Ilimitados', 'Ilimitados'] },
         { label: 'Catálogo digital con pedidos por WhatsApp', values: [false, true, true] },
+        { label: 'Panel de pedidos con seguimiento para el cliente', values: [false, true, true] },
         { label: 'Resultados del catálogo: visitas y contactos', values: [false, true, true] },
         { label: 'Pósters de marketing al mes', values: ['3', '30', '100'] },
       ],
@@ -410,9 +412,10 @@ export class App {
         'Al crear tu cuenta elige "DJ, sonido y renta para eventos". Si ya la tienes, entra a Ajustes › Negocio, elige "DJ y eventos" en "¿Qué vendes?" y toca "Guardar".',
         'En Eventos toca "Nuevo evento": escribe el nombre, el cliente, la fecha, el lugar y qué días salen y vuelven los equipos.',
         'Toca "Agregar equipo o paquete". Si no alcanzan para esas fechas, Qadre te avisa. Toca "Cotizar" para guardar la cotización.',
-        'Cuando el cliente acepte, abre el evento y toca "Confirmar evento": los equipos quedan apartados.',
+        'Abre el evento y toca "Enviar" para compartir la cotización en PDF o imagen, con tu logo y tus colores.',
+        'Cuando el cliente acepte, toca "Confirmar": los equipos quedan apartados.',
         'Toca "Recibir pago" para registrar el anticipo y los abonos. Cada pago queda en Ventas › Historial con su ticket. Para recibir efectivo, la caja debe estar abierta.',
-        'Usa "Agregar gasto del evento" para anotar transporte o personal: el Gerente ve la ganancia de cada evento.',
+        'En la cuenta del evento toca "Gasto" para anotar transporte o personal: el Gerente ve la ganancia de cada evento.',
       ],
     },
     {
@@ -422,10 +425,11 @@ export class App {
       steps: [
         'En Eventos › Plantillas toca "Cargar plantillas" para empezar con productos, paquetes, checklist y recordatorios de ejemplo. Luego ponles precio y cantidad en Inventario.',
         'En "Paquetes y lo que llevan" define qué equipos incluye cada paquete. Al confirmar un evento se apartan solos.',
-        'El día del evento abre su checklist y marca en "Salida" cada equipo, o toca "Todo salió".',
-        'Al regresar, marca "Retorno" o "Todo volvió". Si algo se dañó o falta, escríbelo en la nota de esa pieza.',
-        'En "Recordatorios" del evento toca "Escribir" para enviarle al cliente el mensaje de WhatsApp con su fecha y saldo ya escritos.',
-        'Cuando todo haya vuelto, toca "Terminar evento".',
+        'En Inventario toca "Etiquetas QR" para imprimir una por cada equipo. Ahí también ves qué está libre u ocupado en la fecha que elijas.',
+        'El día del evento abre "Salida y retorno" y toca "Entregar" para leer las etiquetas con la cámara. También puedes marcar cada equipo a mano o tocar "Todo".',
+        'Al regresar, cambia a Retorno y toca "Recibir". Si algo se dañó o falta, escríbelo en la nota de esa pieza. En Eventos › Entregas queda quién movió cada equipo y cuándo.',
+        'En "Recordatorios" del evento toca el ícono de WhatsApp para enviarle al cliente el mensaje con su fecha y saldo ya escritos.',
+        'Cuando todo haya vuelto, toca "Terminar".',
       ],
     },
     {
@@ -449,7 +453,32 @@ export class App {
         'En Ajustes › Catálogo abre "Publicar y compartir", activa "Publicar catálogo" y, si quieres que te encuentren en buscadores, "Aparecer en Google".',
         'Personalízalo en "Estilo y colores", "Portada" y "Textos", y ordena novedades, promociones, productos y servicios en "Orden de secciones". Toca "Guardar".',
         'Ve a Marketing › Catálogo para copiar tu enlace, enviarlo por WhatsApp o descargar el código QR.',
-        'Tus clientes eligen productos, arman el carrito y el pedido te llega por WhatsApp con el total.',
+        'Tus clientes eligen productos, arman el carrito y hacen el pedido. Te llega a Ventas › Pedidos y pueden seguir la conversación por WhatsApp.',
+      ],
+    },
+    {
+      id: 'pedidos',
+      title: 'Pedidos del catálogo',
+      plan: 'Desde el plan Pro',
+      steps: [
+        'Cuando un cliente pide en tu catálogo, el pedido aparece solo en Ventas › Pedidos con su código, sus datos y el total.',
+        'Toca "Confirmar". Si faltan unidades, Qadre te avisa. Después se abre WhatsApp con el mensaje para el cliente ya escrito.',
+        'Cuando lo tengas preparado toca "Listo", y al despacharlo o entregarlo, "Entregar".',
+        'Cuando el cliente pague, abre el pedido y toca "Cobrar" para registrar la venta.',
+        'Tu cliente ve en qué va su pedido desde su propio enlace, sin crear una cuenta.',
+      ],
+    },
+    {
+      id: 'vitrina',
+      title: 'Catálogo atractivo y en Google',
+      plan: 'Desde el plan Pro',
+      steps: [
+        'En Ajustes › Catálogo › Portada sube hasta 3 fotos. Con dos o tres, la portada pasa de una a otra como en una película.',
+        'Ahí mismo, en "Fechas especiales", elige la decoración: Navidad, Año Nuevo, Día de la Madre y más, sin cambiar tus colores.',
+        'En "Textos" escribe la "Presentación": qué vendes, para quién y qué te hace diferente.',
+        'En "Publicar y compartir", busca "Cómo te encuentran en Google", escribe tu rubro y revisa qué datos te faltan.',
+        'En Ajustes › Contacto y pagos toca "Marca tu negocio en el mapa" para que tus clientes vean dónde estás, con tu logo.',
+        'Al compartir tu enlace por WhatsApp sale una tarjeta con tu logo y el nombre de tu negocio.',
       ],
     },
     {
@@ -539,7 +568,7 @@ export class App {
       id: 3,
       question: '¿Cómo funciona el catálogo digital con pedidos por WhatsApp?',
       answer:
-        'Desde el plan Pro, Qadre crea un enlace y un código QR para tu tienda (app.qadre.net/c/tu-tienda). Tus clientes eligen productos, arman el carrito y el pedido te llega por WhatsApp con el total. Puedes personalizar su estilo y permitir que aparezca en Google.',
+        'Desde el plan Pro, Qadre crea un enlace y un código QR para tu tienda (app.qadre.net/c/tu-tienda). Tus clientes eligen productos, arman el carrito y hacen el pedido: te llega a Ventas › Pedidos, donde lo confirmas, lo preparas y lo cobras, y le avisas por WhatsApp con el mensaje ya escrito. El cliente ve el estado de su pedido en un enlace. Puedes personalizar su estilo y permitir que aparezca en Google.',
     },
     {
       id: 4,
